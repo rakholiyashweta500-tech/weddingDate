@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* fonts (bound to next/font variables in layout) */
+  --font-body: "Cormorant Garamond", Georgia, serif;
+  --font-display: var(--font-italianno), "Italianno", cursive;
+  --font-sans: var(--font-tenor), "Tenor Sans", sans-serif;
+  --font-script: var(--font-italianno), "Italianno", cursive;
+
+  /* surface */
+  --cream: #fdfbf7;
+  --cream-2: #faf5f0;
+  --cream-3: #f2eae1;
+  --border: #f0e5db;
+  --white: #fff;
+
+  /* rose (primary) */
+  --sage: #e2b4b1;
+  --sage-light: #f7dcda;
+  --sage-pale: #fff9f8;
+  --sage-dark: #ba7a76;
+  --sage-deep: #8a4f4c;
+  --sage-border: #eac9c7;
+  --primary-rgb: 226, 180, 177;
+  --primary-dark-rgb: 186, 122, 118;
+  --primary-deep-rgb: 138, 79, 76;
+
+  /* gold (accent) */
+  --gold: #d4af37;
+  --gold-light: #e8ce73;
+  --gold-pale: #f7efc8;
+  --accent-rgb: 212, 175, 55;
+
+  /* text */
+  --text-dark: #2c2a29;
+  --text-mid: #5a5552;
+  --text-light: #8c8480;
+
+  --stable-vh: 100svh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  body {
+    background: var(--cream);
+    color: var(--text-dark);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    overflow-x: clip;
+  }
+
+  /* hidden scrollbar — app-like feel, matches reference */
+  body {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  body::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* lock scroll while the entry gate is closed */
+  body.no-scroll {
+    overflow: hidden;
+    height: 100vh;
+  }
+}
+
+@layer components {
+  /* warm rose glow at the very top of the page */
+  .page-glow::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto 0;
+    height: 70vh;
+    background: radial-gradient(
+      ellipse 120% 80% at 50% 0%,
+      rgba(var(--primary-rgb), 0.28),
+      transparent 60%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .sec-label {
+    font-family: var(--font-sans);
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: 400;
+    display: block;
+  }
+
+  .sec-heading {
+    font-family: var(--font-display);
+    color: var(--sage-dark);
+    text-align: center;
+    font-size: clamp(2.8rem, 9vw, 4.5rem);
+    line-height: 1.1;
+  }
+
+  .divider-rose {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--sage-light),
+      transparent
+    );
+  }
+
+  .shimmer-text {
+    background: linear-gradient(
+      90deg,
+      var(--gold) 0%,
+      var(--gold-light) 50%,
+      var(--gold) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 4.5s linear infinite;
+  }
+}
+
+/* react-phone-number-input theming to match the invite */
+.custom-phone-input {
+  --PhoneInput-color--focus: #d4af37;
+}
+.custom-phone-input .PhoneInputInput {
+  background: var(--cream-2);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+  padding: 0.85rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-dark);
+  outline: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.custom-phone-input .PhoneInputInput:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.15);
+}
+.custom-phone-input .PhoneInputCountry {
+  margin-right: 0.6rem;
+  padding: 0 0.75rem;
+  background: var(--cream-2);
+  border: 1px solid var(--border);
+  border-radius: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
