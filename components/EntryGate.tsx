@@ -17,7 +17,22 @@ type Phase = "locked" | "intro" | "open";
  */
 export default function EntryGate({ onOpen }: { onOpen: () => void }) {
   const [phase, setPhase] = useState<Phase>("locked");
-  const { couple, hero, dateLabel } = wedding;
+  const { couple, hero } = wedding;
+
+  // Today's date, refreshed daily (client-only to stay hydration-safe).
+  const [today, setToday] = useState("");
+  useEffect(() => {
+    const fmt = () =>
+      new Date().toLocaleDateString("en-GB", {
+        weekday: "long",
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      });
+    setToday(fmt());
+    const tick = setInterval(() => setToday(fmt()), 60 * 1000);
+    return () => clearInterval(tick);
+  }, []);
 
   useEffect(() => {
     document.body.classList.add("no-scroll");
@@ -92,7 +107,7 @@ export default function EntryGate({ onOpen }: { onOpen: () => void }) {
                   transition={{ delay: 0.8, duration: 0.9 }}
                   className="mt-4 font-body text-lg italic text-cream/70"
                 >
-                  {dateLabel}
+                  {today || " "}
                 </motion.p>
 
                 <motion.span
